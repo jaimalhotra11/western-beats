@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isAdmin } from '@/lib/adminAuth'
 import nodemailer from 'nodemailer'
 import { connectDB } from '@/lib/mongodb'
 import mongoose from 'mongoose'
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'wb-admin-2026'
 const B2B_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdfsEF0PkiTfgym3b0Qsoo_0dbhrkbMZr36Zhw7tnBsMpcdpg/viewform'
 
 export async function POST(req: NextRequest) {
-  if (req.headers.get('x-admin-password') !== ADMIN_PASSWORD)
+  if (!isAdmin(req))
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
 
   const { submissionId, email, artistName, trackName } = await req.json()

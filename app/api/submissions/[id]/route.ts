@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isAdmin } from '@/lib/adminAuth'
 import { connectDB } from '@/lib/mongodb'
 import { Submission } from '@/lib/models/Submission'
 import { getSession } from '@/lib/session'
@@ -54,9 +55,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
-    const adminPassword = req.headers.get('x-admin-password')
-    const correctPassword = process.env.ADMIN_PASSWORD || 'wb-admin-2026'
-    if (!adminPassword || adminPassword !== correctPassword) {
+    if (!isAdmin(req)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -206,9 +205,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
-    const adminPassword = req.headers.get('x-admin-password')
-    const correctPassword = process.env.ADMIN_PASSWORD || 'wb-admin-2026'
-    if (!adminPassword || adminPassword !== correctPassword) {
+    if (!isAdmin(req)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     await connectDB()

@@ -343,9 +343,13 @@ function ReleasesPanel({ password }: { password: string }) {
   const [deleting, setDeleting] = useState(false)
   const [expandedTracks, setExpandedTracks] = useState<string | null>(null)
 
+  const [loadError, setLoadError] = useState('')
+
   async function load() {
     const res = await fetch('/api/release', { headers: { 'x-admin-password': password } })
     const data = await res.json()
+    if (!res.ok) { setLoadError(data.error || 'Could not load releases'); return }
+    setLoadError('')
     setReleases(data.releases || [])
   }
   useEffect(() => { load() }, []) // eslint-disable-line
@@ -421,7 +425,8 @@ function ReleasesPanel({ password }: { password: string }) {
         </select>
       </div>
 
-      {filtered.length === 0 && <p style={{ color: '#8899AA' }}>No EP/Album releases found.</p>}
+      {loadError && <p style={{ color: '#F87171' }}>⚠ {loadError}</p>}
+      {!loadError && filtered.length === 0 && <p style={{ color: '#8899AA' }}>No EP/Album releases found.</p>}
       {filtered.map(rel => (
         <div key={rel._id}>
           <div onClick={() => selectRel(rel)} style={{ ...S.card, marginBottom: selectedId === rel._id ? 0 : 12, cursor: 'pointer', borderColor: selectedId === rel._id ? 'rgba(10,100,195,0.5)' : 'rgba(255,255,255,0.08)', borderBottomLeftRadius: selectedId === rel._id ? 0 : 16, borderBottomRightRadius: selectedId === rel._id ? 0 : 16, transition: 'border-color 0.2s' }}>

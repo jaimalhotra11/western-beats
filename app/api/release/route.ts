@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isAdmin } from '@/lib/adminAuth'
 import { connectDB } from '@/lib/mongodb'
 import { getSession } from '@/lib/session'
 import mongoose from 'mongoose'
@@ -168,8 +169,7 @@ export async function POST(req: NextRequest) {
 
 // ── GET: Admin list ──────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
-  const pw = req.headers.get('x-admin-password')
-  if (pw !== process.env.ADMIN_PASSWORD) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!isAdmin(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   await connectDB()
   const releases = await Release.find({}).sort({ submittedAt: -1 }).lean()
   return NextResponse.json({ releases })
