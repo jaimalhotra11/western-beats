@@ -266,6 +266,9 @@ export default function DashboardPage() {
             <Link href="/submit" style={{ display: 'inline-block', background: 'rgba(10,100,195,0.15)', border: '1px solid rgba(10,100,195,0.3)', color: '#5CB2DC', padding: '12px 24px', borderRadius: 10, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
               + Submit Another Track
             </Link>
+            <Link href="/smart-link" style={{ display: 'inline-block', marginLeft: 10, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#E2E8F0', padding: '12px 24px', borderRadius: 10, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
+              🔗 Create a Free Smart Link
+            </Link>
           </div>
         )}
       </div>

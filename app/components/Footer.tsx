@@ -37,6 +37,7 @@ const LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'Infographics', href: '/resources/infographics/streaming-royalties-india-2026' },
     { label: 'Blog & Articles', href: '/blog' },
     { label: 'Royalty Calculator', href: '/royalty-calculator' },
+    { label: 'Free Smart Link', href: '/smart-link' },
     { label: 'Free ISRC Codes', href: '/free-isrc-codes' },
     { label: 'India Music Industry Stats', href: '/india-music-industry' },
     { label: 'Caller Tune / CRBT', href: '/caller-tune-distribution' },

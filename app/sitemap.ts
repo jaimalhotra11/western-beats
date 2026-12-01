@@ -286,6 +286,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.92,
     },
     {
+      url: `${BASE_URL}/smart-link`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.92,
+    },
+    {
       url: `${BASE_URL}/india-music-industry`,
       lastModified,
       changeFrequency: 'monthly',
