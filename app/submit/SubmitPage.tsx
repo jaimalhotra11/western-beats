@@ -44,7 +44,6 @@ const YOUTUBE_CONTENT_ID_OPTIONS = [
   'No Action',
   'Monetize',
   'Block',
-  'Track',
 ]
 
 type FormFields = {
